@@ -132,7 +132,7 @@ plot_circos <- function(x, cex = 0.65, transparencia = 0.5) {
 
   circos.clear()
   circos.par(start.degree = 88, gap.degree = 2, track.margin = c(0.005, 0.005),
-             canvas.xlim = c(-1.35, 1.35), canvas.ylim = c(-1.35, 1.35),
+             canvas.xlim = c(-2.35, 2.35), canvas.ylim = c(-2.35, 2.35),
              points.overflow.warning = FALSE)
   chordDiagram(
     data.frame(from = x$ligacoes$gene, to = x$ligacoes$termo, value = 1),
@@ -167,4 +167,12 @@ plot_circos <- function(x, cex = 0.65, transparencia = 0.5) {
 res <- plot_enrich("ora_resultado_renalfemeas_diseases_choose.xlsx",p_coluna = "pvalue")
 
 
-class(res$heatmap)
+
+svg(filename = "heatmap_renal_femeas.svg",width = 5,height = 5,bg = "white")
+draw(res$heatmap)
+dev.off()
+
+
+svg(filename = "circos_renal_femeas.svg",width = 10,height = 10,bg = "white")
+plot_circos(res)
+dev.off()
